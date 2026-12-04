@@ -1,6 +1,6 @@
 # symfony-conversation-ds
 
-Version: 4.0.16
+Version: 4.0.17
 
 Design-system screens for symfony-conversation
 
