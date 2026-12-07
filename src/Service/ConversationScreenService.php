@@ -109,6 +109,11 @@ final readonly class ConversationScreenService
             }
 
             $me = $this->userParticipants->findOneByConversationAndUser($conversation, $user);
+            // Archived by the reader: out of their tabs.
+            if ($me?->isArchived()) {
+                continue;
+            }
+
             $others = array_values(array_filter(
                 $conversation->getParticipants()->toArray(),
                 fn ($participant) => $participant !== $me

@@ -4,6 +4,7 @@ en:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -13,6 +14,7 @@ fr:
   empty: "Aucune conversation pour l’instant : démarrez-en une avec le + en dessous."
   start: "Démarrer une conversation"
   start_with: "Nouvelle conversation avec %name%"
+  archive: "Archiver la conversation"
   search: "Quelqu’un à qui écrire…"
   start_help: "Retrouvez la personne par son nom ou son adresse : votre conversation avec elle s’ouvre ici."
 
@@ -22,6 +24,7 @@ ar:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -31,6 +34,7 @@ bn:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -40,6 +44,7 @@ de:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -49,6 +54,7 @@ es:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -58,6 +64,7 @@ fa:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -67,6 +74,7 @@ fi:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -76,6 +84,7 @@ he:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -85,6 +94,7 @@ hi:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -94,6 +104,7 @@ id:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -103,6 +114,7 @@ it:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -112,6 +124,7 @@ ja:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -121,6 +134,7 @@ ko:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -130,6 +144,7 @@ nl:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -139,6 +154,7 @@ pl:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -148,6 +164,7 @@ pt_BR:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -157,6 +174,7 @@ ru:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -166,6 +184,7 @@ th:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -175,6 +194,7 @@ tr:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -184,6 +204,7 @@ ur:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -193,6 +214,7 @@ vi:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -202,5 +224,6 @@ zh:
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
   start_with: "New conversation with %name%"
+  archive: "Archive the conversation"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."

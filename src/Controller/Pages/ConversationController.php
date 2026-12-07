@@ -7,7 +7,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Uid\Uuid;
+use Wexample\SymfonyConversation\Entity\Conversation;
+use Wexample\SymfonyConversation\Repository\UserParticipantRepository;
 use Wexample\SymfonyConversation\Service\ConversationService;
 use Wexample\SymfonyConversationDs\Service\ConversationScreenService;
 use Wexample\SymfonyConversationDs\Traits\SymfonyConversationDsBundleClassTrait;
@@ -32,13 +36,18 @@ final class ConversationController extends AbstractPagesController
 
     public const string ROUTE_START = 'conversation_start';
 
+    public const string ROUTE_ARCHIVE = 'conversation_archive';
+
+    /** What an archiving link carries, checked against the conversation it names. */
+    public const string QUERY_TOKEN = 'token';
+
     /** The tab open: a conversation's key; `new` for the one starting. */
     public const string QUERY_OPEN = 'open';
 
     public const string OPEN_NEW = 'new';
 
     #[Route(path: '', name: 'index')]
-    public function index(Request $request, ConversationScreenService $screen): Response
+    public function index(Request $request, ConversationScreenService $screen, CsrfTokenManagerInterface $tokens): Response
     {
         $tabs = $screen->tabs($this->getSignedIn());
         $starters = $screen->starters($this->getSignedIn());
@@ -81,7 +90,37 @@ final class ConversationController extends AbstractPagesController
                 'href' => $this->generateUrl(self::ROUTE_START, ['key' => $starter['key']]),
             ], $starters),
             'conversation_people' => $screen->hasPeople(),
+            // The open conversation, archived out of the reader's tabs: one held, a tab keyed by its id.
+            'conversation_archive' => Uuid::isValid($open) ? $this->generateUrl(self::ROUTE_ARCHIVE, [
+                'id' => $open,
+                self::QUERY_TOKEN => $tokens->getToken(self::ROUTE_ARCHIVE.$open)->getValue(),
+            ]) : null,
         ]);
+    }
+
+    /** The conversation out of the reader's tabs — theirs alone, nothing deleted —; back to the first tab. */
+    #[Route(path: '{id}/archive', name: 'archive', requirements: ['id' => Requirement::UUID])]
+    public function archive(
+        string $id,
+        Request $request,
+        EntityManagerInterface $entityManager,
+        UserParticipantRepository $participants,
+    ): Response {
+        if (! $this->isCsrfTokenValid(self::ROUTE_ARCHIVE.$id, (string) $request->query->get(self::QUERY_TOKEN))) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $conversation = $entityManager->getRepository(Conversation::class)->find($id);
+        $me = $conversation ? $participants->findOneByConversationAndUser($conversation, $this->getSignedIn()) : null;
+
+        if (! $me) {
+            throw $this->createNotFoundException();
+        }
+
+        $me->archive();
+        $entityManager->flush();
+
+        return $this->redirectToRoute(self::ROUTE_INDEX);
     }
 
     /** A new conversation with an agent — a starter's key —, on its own tab. */
