@@ -56,7 +56,11 @@
                             <div class="toolbar--group">
                                 <div class="toolbar--group" data-zone-head-actions></div>
                                 {%- if conversation_archive -%}
-                                    <a class="toolbar--action" href="{{ conversation_archive }}" aria-label="{{ '@page::archive'|trans }}" data-tooltip="{{ '@page::archive'|trans }}">{{ icon('ph:bold/archive') }}</a>
+                                    {#- Asked first: it leaves the reader's tabs. -#}
+                                    <a class="toolbar--action" href="{{ conversation_archive }}"
+                                       aria-label="{{ '@page::archive'|trans }}" data-tooltip="{{ '@page::archive'|trans }}"
+                                       data-confirm-message="{{ '@page::archive_confirm'|trans }}"
+                                       data-confirm-accept="{{ '@page::archive'|trans }}">{{ icon('ph:bold/archive') }}</a>
                                 {%- endif -%}
                             </div>
                         </div>

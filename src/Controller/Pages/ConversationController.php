@@ -91,6 +91,7 @@ final class ConversationController extends AbstractPagesController
             ], $starters),
             'conversation_people' => $screen->hasPeople(),
             // The open conversation, archived out of the reader's tabs: one held, a tab keyed by its id.
+            // A link, followed where the screen is held — the dock's panel —, as a form posted would not be.
             'conversation_archive' => Uuid::isValid($open) ? $this->generateUrl(self::ROUTE_ARCHIVE, [
                 'id' => $open,
                 self::QUERY_TOKEN => $tokens->getToken(self::ROUTE_ARCHIVE.$open)->getValue(),
