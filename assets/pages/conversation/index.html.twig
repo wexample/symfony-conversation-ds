@@ -30,14 +30,6 @@
                     {%- if conversation_starting -%}
                         <div class="zone--content stack--vertical" data-target-embedded="self">
                             <h2>{{ '@page::start'|trans }}</h2>
-                            {#- An agent first: picked, a new conversation with it. -#}
-                            {%- for starter in conversation_starters -%}
-                                {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button-link', {
-                                    href: starter.href,
-                                    icon: 'ph:bold/chat-circle-dots',
-                                    label: '@page::start_with'|trans({ '%name%': starter.label }),
-                                }) }}
-                            {%- endfor -%}
                             {%- if conversation_people -%}
                                 <p class="lead">{{ '@page::start_help'|trans }}</p>
                                 {{ vue(render_pass, '@WexampleSymfonyConversationDsBundle/vue/conversation-start', {
@@ -45,6 +37,14 @@
                                     placeholder: '@page::search'|trans,
                                 }) }}
                             {%- endif -%}
+                            {#- Below the people: an agent, picked, a new conversation with it. -#}
+                            {%- for starter in conversation_starters -%}
+                                {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button-link', {
+                                    href: starter.href,
+                                    icon: 'ph:bold/robot',
+                                    label: '@page::start_with'|trans({ '%name%': starter.label }),
+                                }) }}
+                            {%- endfor -%}
                         </div>
                     {%- elseif conversation_chat -%}
                         {#- Over the chat alone, not the column of faces: who
