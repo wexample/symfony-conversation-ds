@@ -1,10 +1,13 @@
 {#- How many lines wait for the person signed in, followed live from anywhere
-    on the page: nothing drawn here, the count shown is the one a tool of
-    the dock hangs on its icon (`tool`, its name — tool_dock(), `count`,
-    first given `conversation_unread_count()`). Heard on the person's own
-    topic (`user`, their id), where the application opens its accounts to
-    live subscription. -#}
+    on the page: nothing drawn here. What says it — given first
+    `conversation_unread_count()`, then heard on the person's own topic
+    (`user`, their id), where the application opens its accounts to live
+    subscription —: the dot on the page's icon while anything waits; the
+    count a tool of the dock hangs on its icon (`tool`, its name — tool_dock()
+    —, when there is one); the count on each tab of the conversations
+    (`data-tab-key`, the conversation's id). -#}
 <span {{ component_render_tag_attributes({ class: 'conversation-unread' }) }}
       data-user="{{ user }}"
-      data-tool="{{ tool }}"
+      {%- if tool|default(null) %} data-tool="{{ tool }}"{% endif %}
+      data-unread="{{ conversation_unread_count() }}"
       hidden></span>

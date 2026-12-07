@@ -70,6 +70,7 @@ final class ConversationController extends AbstractPagesController
             $active = $tab['key'] === $open;
             $chat = $active ? ($tab['chat'])() : $chat;
             $items[] = [
+                'key' => $tab['key'],
                 'href' => $this->generateUrl(self::ROUTE_INDEX, [self::QUERY_OPEN => $tab['key']]),
                 'label' => $tab['label'],
                 'avatar' => $tab['avatar'] ?? null,
