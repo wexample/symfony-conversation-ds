@@ -6,6 +6,11 @@
     opens the screen again where it is held (`self`): the dock's panel. -#}
 {%- set page_zone_flush = true -%}
 
+{#- A page of its own — opened in a window from the dock —: the conversations
+    across it, no menu down the side. The dock draws its body alone. -#}
+{%- set menu_left_format = 'none' -%}
+{%- set page_body_mode = 'wide' -%}
+
 {%- block page_body -%}
     {#- A row of two zones: the column of faces, on the structure's ground,
         and the open tab beside it — a chat, or the screen starting one —,
@@ -18,9 +23,17 @@
                 chat, and no column to choose from. -#}
             {%- if conversation_tabs|length > 1 or conversation_add -%}
                 <div class="zone zone--narrow" data-target-embedded="self">
+                    {#- Held in the dock, a panel: the conversation open, in a window of its own. -#}
+                    {%- set conversation_open = conversation_tabs|filter(tab => tab.active)|first -%}
                     {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/avatar-tabs', {
                         items: conversation_tabs,
                         add: conversation_add ? conversation_add|merge({ label: '@page::start'|trans }) : null,
+                        actions: render_pass.getLayoutBase() != 'default' ? [{
+                            href: conversation_open ? conversation_open.href : path('conversation_index'),
+                            label: '@page::open_window'|trans,
+                            icon: 'ph:bold/arrow-square-out',
+                            target: '_blank',
+                        }] : [],
                         label: '@page::page_title'|trans,
                     }) }}
                 </div>

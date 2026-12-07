@@ -6,6 +6,7 @@ en:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -17,6 +18,7 @@ fr:
   start_with: "Nouvelle conversation avec %name%"
   archive: "Archiver la conversation"
   archive_confirm: "Archiver cette conversation ? Elle disparaîtra de vos onglets, sans rien supprimer."
+  open_window: "Ouvrir dans une fenêtre"
   search: "Quelqu’un à qui écrire…"
   start_help: "Retrouvez la personne par son nom ou son adresse : votre conversation avec elle s’ouvre ici."
 
@@ -28,6 +30,7 @@ ar:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -39,6 +42,7 @@ bn:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -50,6 +54,7 @@ de:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -61,6 +66,7 @@ es:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -72,6 +78,7 @@ fa:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -83,6 +90,7 @@ fi:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -94,6 +102,7 @@ he:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -105,6 +114,7 @@ hi:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -116,6 +126,7 @@ id:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -127,6 +138,7 @@ it:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -138,6 +150,7 @@ ja:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -149,6 +162,7 @@ ko:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -160,6 +174,7 @@ nl:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -171,6 +186,7 @@ pl:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -182,6 +198,7 @@ pt_BR:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -193,6 +210,7 @@ ru:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -204,6 +222,7 @@ th:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -215,6 +234,7 @@ tr:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -226,6 +246,7 @@ ur:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -237,6 +258,7 @@ vi:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -248,5 +270,6 @@ zh:
   start_with: "New conversation with %name%"
   archive: "Archive the conversation"
   archive_confirm: "Archive this conversation? It leaves your tabs; nothing is deleted."
+  open_window: "Open in a window"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
