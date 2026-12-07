@@ -14,13 +14,15 @@ use Wexample\SymfonyConversation\Repository\UserParticipantRepository;
 use Wexample\SymfonyConversation\Service\ConversationChatPropsService;
 use Wexample\SymfonyConversationDs\DependencyInjection\WexampleSymfonyConversationDsExtension;
 use Wexample\SymfonyConversationDs\Interface\ConversationPinProviderInterface;
+use Wexample\SymfonyConversationDs\Interface\ConversationStarterProviderInterface;
 use Wexample\SymfonyHelpers\Entity\Interfaces\UserEntityInterface;
 
 /**
  * The conversations of the person signed in as one screen draws them: a tab
  * each — what the application pins first (ConversationPinProviderInterface),
- * then the conversations between people, the one that last spoke first —, and
- * the chat of the one open.
+ * then the conversations between people, the one that last spoke first —, the
+ * chat of the one open, and who else than people one may start one with
+ * (ConversationStarterProviderInterface).
  */
 final readonly class ConversationScreenService
 {
@@ -38,6 +40,9 @@ final readonly class ConversationScreenService
         private iterable $pinProviders,
         #[Autowire(param: WexampleSymfonyConversationDsExtension::PARAMETER_PEOPLE)]
         private bool $people,
+        /** @var iterable<ConversationStarterProviderInterface> */
+        #[AutowireIterator(ConversationStarterProviderInterface::STARTER_TAG)]
+        private iterable $starterProviders = [],
     ) {
     }
 
@@ -45,6 +50,34 @@ final readonly class ConversationScreenService
     public function hasPeople(): bool
     {
         return $this->people;
+    }
+
+    /**
+     * Who else than people one may start a conversation with, every provider's.
+     *
+     * @return list<array{key: string, label: string, avatar?: array, help?: string}>
+     */
+    public function starters(UserEntityInterface $user): array
+    {
+        $starters = [];
+
+        foreach ($this->starterProviders as $provider) {
+            array_push($starters, ...$provider->getStarters($user));
+        }
+
+        return $starters;
+    }
+
+    /** A new conversation with the starter of that key; none when no provider has it. */
+    public function start(string $key, UserEntityInterface $user): ?Conversation
+    {
+        foreach ($this->starterProviders as $provider) {
+            if ($conversation = $provider->start($key, $user)) {
+                return $conversation;
+            }
+        }
+
+        return null;
     }
 
     public static function isBetweenPeople(Conversation $conversation): bool

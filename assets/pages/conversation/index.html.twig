@@ -30,11 +30,20 @@
                     {%- if conversation_starting -%}
                         <div class="zone--content stack--vertical" data-target-embedded="self">
                             <h2>{{ '@page::start'|trans }}</h2>
-                            <p class="lead">{{ '@page::start_help'|trans }}</p>
-                            {{ vue(render_pass, '@WexampleSymfonyConversationDsBundle/vue/conversation-start', {
-                                withUrl: path('conversation_index') ~ 'with/__user__',
-                                placeholder: '@page::search'|trans,
-                            }) }}
+                            {#- An agent first: picked, a new conversation with it. -#}
+                            {%- for starter in conversation_starters -%}
+                                <a class="conversation-starter" href="{{ starter.href }}">
+                                    <strong>{{ starter.label }}</strong>
+                                    {%- if starter.help is defined and starter.help -%}<span>{{ starter.help }}</span>{%- endif -%}
+                                </a>
+                            {%- endfor -%}
+                            {%- if conversation_people -%}
+                                <p class="lead">{{ '@page::start_help'|trans }}</p>
+                                {{ vue(render_pass, '@WexampleSymfonyConversationDsBundle/vue/conversation-start', {
+                                    withUrl: path('conversation_index') ~ 'with/__user__',
+                                    placeholder: '@page::search'|trans,
+                                }) }}
+                            {%- endif -%}
                         </div>
                     {%- elseif conversation_chat -%}
                         {#- Over the chat alone, not the column of faces: who

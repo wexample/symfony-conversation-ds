@@ -30,6 +30,8 @@ final class ConversationController extends AbstractPagesController
 
     public const string ROUTE_WITH = 'conversation_with';
 
+    public const string ROUTE_START = 'conversation_start';
+
     /** The tab open: a conversation's key; `new` for the one starting. */
     public const string QUERY_OPEN = 'open';
 
@@ -39,13 +41,16 @@ final class ConversationController extends AbstractPagesController
     public function index(Request $request, ConversationScreenService $screen): Response
     {
         $tabs = $screen->tabs($this->getSignedIn());
+        $starters = $screen->starters($this->getSignedIn());
         $open = (string) $request->query->get(self::QUERY_OPEN, '');
+        // Something to start: people to write to, or an agent to talk with.
+        $canStart = $screen->hasPeople() || [] !== $starters;
 
         if ('' === $open && $tabs) {
             $open = $tabs[0]['key'];
         }
 
-        if (self::OPEN_NEW === $open && ! $screen->hasPeople()) {
+        if (self::OPEN_NEW === $open && ! $canStart) {
             throw $this->createNotFoundException();
         }
 
@@ -66,13 +71,27 @@ final class ConversationController extends AbstractPagesController
 
         return $this->renderPage('index', [
             'conversation_tabs' => $items,
-            'conversation_add' => $screen->hasPeople() ? [
+            'conversation_add' => $canStart ? [
                 'href' => $this->generateUrl(self::ROUTE_INDEX, [self::QUERY_OPEN => self::OPEN_NEW]),
                 'active' => self::OPEN_NEW === $open,
             ] : null,
             'conversation_chat' => $chat,
             'conversation_starting' => self::OPEN_NEW === $open,
+            'conversation_starters' => array_map(fn (array $starter): array => $starter + [
+                'href' => $this->generateUrl(self::ROUTE_START, ['key' => $starter['key']]),
+            ], $starters),
+            'conversation_people' => $screen->hasPeople(),
         ]);
+    }
+
+    /** A new conversation with an agent — a starter's key —, on its own tab. */
+    #[Route(path: 'start/{key}', name: 'start')]
+    public function start(string $key, ConversationScreenService $screen): Response
+    {
+        $conversation = $screen->start($key, $this->getSignedIn())
+            ?? throw $this->createNotFoundException();
+
+        return $this->redirectToRoute(self::ROUTE_INDEX, [self::QUERY_OPEN => (string) $conversation->getId()]);
     }
 
     /** The conversation with that person, opened if none is held yet, on its tab. */

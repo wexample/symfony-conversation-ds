@@ -4,6 +4,7 @@ namespace Wexample\SymfonyConversationDs\DependencyInjection;
 
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Wexample\SymfonyConversationDs\Interface\ConversationPinProviderInterface;
+use Wexample\SymfonyConversationDs\Interface\ConversationStarterProviderInterface;
 use Wexample\SymfonyHelpers\DependencyInjection\AbstractWexampleSymfonyExtension;
 
 class WexampleSymfonyConversationDsExtension extends AbstractWexampleSymfonyExtension
@@ -21,6 +22,8 @@ class WexampleSymfonyConversationDsExtension extends AbstractWexampleSymfonyExte
         // by being one.
         $container->registerForAutoconfiguration(ConversationPinProviderInterface::class)
             ->addTag(ConversationPinProviderInterface::TAG);
+        $container->registerForAutoconfiguration(ConversationStarterProviderInterface::class)
+            ->addTag(ConversationStarterProviderInterface::STARTER_TAG);
 
         $this->loadConfig(
             __DIR__,
