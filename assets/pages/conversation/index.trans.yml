@@ -3,6 +3,7 @@ en:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -11,6 +12,7 @@ fr:
   page_icon: ph:bold/chats-circle
   empty: "Aucune conversation pour l’instant : démarrez-en une avec le + en dessous."
   start: "Démarrer une conversation"
+  start_with: "Nouvelle conversation avec %name%"
   search: "Quelqu’un à qui écrire…"
   start_help: "Retrouvez la personne par son nom ou son adresse : votre conversation avec elle s’ouvre ici."
 
@@ -19,6 +21,7 @@ ar:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -27,6 +30,7 @@ bn:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -35,6 +39,7 @@ de:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -43,6 +48,7 @@ es:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -51,6 +57,7 @@ fa:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -59,6 +66,7 @@ fi:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -67,6 +75,7 @@ he:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -75,6 +84,7 @@ hi:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -83,6 +93,7 @@ id:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -91,6 +102,7 @@ it:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -99,6 +111,7 @@ ja:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -107,6 +120,7 @@ ko:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -115,6 +129,7 @@ nl:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -123,6 +138,7 @@ pl:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -131,6 +147,7 @@ pt_BR:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -139,6 +156,7 @@ ru:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -147,6 +165,7 @@ th:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -155,6 +174,7 @@ tr:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -163,6 +183,7 @@ ur:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -171,6 +192,7 @@ vi:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."
 
@@ -179,5 +201,6 @@ zh:
   page_icon: ph:bold/chats-circle
   empty: "No conversation yet: start one with the + below."
   start: "Start a conversation"
+  start_with: "New conversation with %name%"
   search: "Someone to write to…"
   start_help: "Find the person by their name or their address: your conversation with them opens here."

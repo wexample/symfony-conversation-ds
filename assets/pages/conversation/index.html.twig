@@ -32,10 +32,11 @@
                             <h2>{{ '@page::start'|trans }}</h2>
                             {#- An agent first: picked, a new conversation with it. -#}
                             {%- for starter in conversation_starters -%}
-                                <a class="conversation-starter" href="{{ starter.href }}">
-                                    <strong>{{ starter.label }}</strong>
-                                    {%- if starter.help is defined and starter.help -%}<span>{{ starter.help }}</span>{%- endif -%}
-                                </a>
+                                {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button-link', {
+                                    href: starter.href,
+                                    icon: 'ph:bold/chat-circle-dots',
+                                    label: '@page::start_with'|trans({ '%name%': starter.label }),
+                                }) }}
                             {%- endfor -%}
                             {%- if conversation_people -%}
                                 <p class="lead">{{ '@page::start_help'|trans }}</p>
