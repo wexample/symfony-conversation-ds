@@ -16,6 +16,10 @@
         and the open tab beside it — a chat, or the screen starting one —,
         each a fill handing its height down, so a chat keeps its input at
         the foot and only its thread scrolls. -#}
+    {#- The conversation open, and whether the screen is held in the dock's
+        panel — a layout of its own —: there, it opens in a window of its own. -#}
+    {%- set conversation_open = conversation_tabs|filter(tab => tab.active)|first -%}
+    {%- set conversation_docked = render_pass.getLayoutBase() != 'default' -%}
     <div class="page--fill">
         <div class="zone--split zone--split--joined">
             {#- One conversation and nothing to start another with — an
@@ -23,17 +27,9 @@
                 chat, and no column to choose from. -#}
             {%- if conversation_tabs|length > 1 or conversation_add -%}
                 <div class="zone zone--narrow" data-target-embedded="self">
-                    {#- Held in the dock, a panel: the conversation open, in a window of its own. -#}
-                    {%- set conversation_open = conversation_tabs|filter(tab => tab.active)|first -%}
                     {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/avatar-tabs', {
                         items: conversation_tabs,
                         add: conversation_add ? conversation_add|merge({ label: '@page::start'|trans }) : null,
-                        actions: render_pass.getLayoutBase() != 'default' ? [{
-                            href: conversation_open ? conversation_open.href : path('conversation_index'),
-                            label: '@page::open_window'|trans,
-                            icon: 'ph:bold/arrow-square-out',
-                            target: '_blank',
-                        }] : [],
                         label: '@page::page_title'|trans,
                     }) }}
                 </div>
@@ -64,10 +60,16 @@
                             one talks with, and what the chat sends to its
                             head (components/zone-head-actions). -#}
                         <div class="toolbar toolbar--compact zone--head" data-target-embedded="self">
-                            <span class="toolbar--title">{{ (conversation_tabs|filter(tab => tab.active)|first).label|default('') }}</span>
-                            {#- Its actions together, at the end: what the chat sends, then archiving it. -#}
+                            <span class="toolbar--title">{{ conversation_open.label|default('') }}</span>
+                            {#- Its actions together, at the end: what the chat sends, then —
+                                held in the dock — the same conversation in a page of its
+                                own, then archiving it. -#}
                             <div class="toolbar--group">
                                 <div class="toolbar--group" data-zone-head-actions></div>
+                                {%- if conversation_docked and conversation_open -%}
+                                    <a class="toolbar--action" href="{{ conversation_open.href }}" target="_blank" rel="noopener noreferrer"
+                                       aria-label="{{ '@page::open_window'|trans }}" data-tooltip="{{ '@page::open_window'|trans }}">{{ icon('ph:bold/arrow-square-out') }}</a>
+                                {%- endif -%}
                                 {%- if conversation_archive -%}
                                     {#- Asked first: it leaves the reader's tabs. -#}
                                     <a class="toolbar--action" href="{{ conversation_archive }}"
