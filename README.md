@@ -1,6 +1,6 @@
 # symfony-conversation-ds
 
-Version: 8.0.0
+Version: 8.0.1
 
 Design-system screens for symfony-conversation
 
