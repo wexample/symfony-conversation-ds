@@ -2,7 +2,9 @@
     on the page: nothing drawn here. What says it — given first
     `conversation_unread_count()`, then heard on the person's own topic
     (`user`, their id), where the application opens its accounts to live
-    subscription —: the dot on the page's icon while anything waits; the
+    subscription —: the dot on the page's icon while anything waits for this
+    browser tab (`unread-by-tab`: a person's line in every tab, an agent's
+    answer in the tab that asked it alone); the
     count a tool of the dock hangs on its icon (`tool`, its name — tool_dock()
     —, when there is one); the count on each tab of the conversations
     (`data-tab-key`, the conversation's id). -#}
@@ -10,4 +12,5 @@
       data-user="{{ user }}"
       {%- if tool|default(null) %} data-tool="{{ tool }}"{% endif %}
       data-unread="{{ conversation_unread_count() }}"
+      data-unread-by-tab="{{ conversation_unread_by_tab()|json_encode }}"
       hidden></span>

@@ -1,3 +1,4 @@
+import BrowserTab from '@wexample/symfony-loader/js/Class/BrowserTab';
 import Component from '@wexample/symfony-loader/js/Class/Component';
 import LiveUpdatesService from '@wexample/symfony-loader/js/Services/LiveUpdatesService';
 import FaviconBadge from '@wexample/symfony-design-system/js/Class/FaviconBadge';
@@ -9,14 +10,33 @@ import { toolDockCountApply } from '@wexample/symfony-design-system/js/Helper/To
 // and, by conversation id, those with something waiting.
 const EVENT_UNREAD = 'conversation-unread';
 
+// What waits for this browser tab (ConversationUnreadService::byTabFor): a
+// line of every tab — a person's —, or one of this tab — an agent's answer
+// to it. Said by a server knowing no tab: then, anything waiting.
+function waitsHere(byTab: { everywhere?: number; tabs?: Record<string, number> } | null | undefined, total: number): boolean {
+  if (!byTab || typeof byTab !== 'object') {
+    return total > 0;
+  }
+
+  return (Number(byTab.everywhere) || 0) > 0 || (Number(byTab.tabs?.[BrowserTab.current().id]) || 0) > 0;
+}
+
+function parsed(json: string | undefined): any {
+  try {
+    return json ? JSON.parse(json) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default class extends Component {
   protected async activateListeners(): Promise<void> {
     await super.activateListeners();
 
-    const { user, tool, unread } = this.el.dataset;
+    const { user, tool, unread, unreadByTab } = this.el.dataset;
 
-    // As the page was drawn: a dot on its icon while anything waits.
-    void FaviconBadge.setWaiting(Number(unread) > 0);
+    // As the page was drawn: a dot on its icon while anything waits for this tab.
+    void FaviconBadge.setWaiting(waitsHere(parsed(unreadByTab), Number(unread) || 0));
 
     if (!user) {
       return;
@@ -35,7 +55,7 @@ export default class extends Component {
           const total = Number(payload.data?.unread) || 0;
           const byConversation: Record<string, number> = payload.data?.conversations ?? {};
 
-          void FaviconBadge.setWaiting(total > 0);
+          void FaviconBadge.setWaiting(waitsHere(payload.data, total));
 
           if (tool) {
             toolDockCountApply(tool, total);

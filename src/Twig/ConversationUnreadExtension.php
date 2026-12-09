@@ -25,6 +25,7 @@ final class ConversationUnreadExtension extends AbstractExtension
     {
         return [
             new TwigFunction('conversation_unread_count', $this->count(...)),
+            new TwigFunction('conversation_unread_by_tab', $this->byTab(...)),
         ];
     }
 
@@ -33,5 +34,18 @@ final class ConversationUnreadExtension extends AbstractExtension
         $user = $this->security->getUser();
 
         return $user instanceof UserEntityInterface ? $this->unread->countFor($user) : 0;
+    }
+
+    /**
+     * Where they show (ConversationUnreadService::byTabFor), as the page is
+     * drawn: the dot of each tab decided there.
+     *
+     * @return array{everywhere: int, tabs: object}
+     */
+    public function byTab(): array
+    {
+        $user = $this->security->getUser();
+
+        return $user instanceof UserEntityInterface ? $this->unread->byTabFor($user) : ['everywhere' => 0, 'tabs' => (object) []];
     }
 }
