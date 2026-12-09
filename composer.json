@@ -1,6 +1,6 @@
 {
   "name": "wexample/symfony-conversation-ds",
-  "version": "8.0.3",
+  "version": "8.0.4",
   "type": "library",
   "license": "MIT",
   "autoload": {
@@ -20,7 +20,7 @@
     "wexample/symfony-conversation": ">=11.0.0",
     "wexample/symfony-design-system": ">=56.0.0",
     "wexample/symfony-helpers": ">=19.3.0",
-    "wexample/symfony-loader": ">=31.2.0",
+    "wexample/symfony-loader": ">=31.3.0",
     "wexample/symfony-user-ds": ">=14.0.0",
     "wexample/symfony-search": ">=10.0.0"
   },
