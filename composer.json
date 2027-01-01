@@ -1,6 +1,6 @@
 {
   "name": "wexample/symfony-conversation-ds",
-  "version": "9.0.3",
+  "version": "9.0.4",
   "type": "library",
   "license": "MIT",
   "autoload": {
@@ -18,11 +18,11 @@
   "require": {
     "php": ">=8.5",
     "wexample/symfony-conversation": ">=13.0.0",
-    "wexample/symfony-design-system": ">=66.0.0",
+    "wexample/symfony-design-system": ">=67.0.0",
     "wexample/symfony-helpers": ">=21.0.0",
     "wexample/symfony-loader": ">=40.0.0",
-    "wexample/symfony-user-ds": ">=17.0.0",
-    "wexample/symfony-search": ">=14.0.0"
+    "wexample/symfony-user-ds": ">=18.0.0",
+    "wexample/symfony-search": ">=15.0.0"
   },
   "repositories": [
     {
